@@ -59,7 +59,6 @@ def main() -> None:
     # World-readable outputs: the grader reads /output as another user.
     os.umask(0o022)
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    os.chmod(OUTPUT_DIR, 0o755)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(RECIPE)
     os.chmod(OUTPUT_PATH, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP
